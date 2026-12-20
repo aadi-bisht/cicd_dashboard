@@ -4,19 +4,18 @@
   "metadata": {
     "name": "addjjpc",
     "namespace": "default",
-    "uid": "68b92a59-bad9-4a79-b9ae-572257fad132",
-    "resourceVersion": "1792407294330981",
-    "generation": 11,
-    "creationTimestamp": "2026-10-19T10:39:16Z",
+    "uid": "cc2dc708-17d4-46da-9f81-e6752d6942d8",
+    "resourceVersion": "1797725401602007",
+    "generation": 5,
+    "creationTimestamp": "2026-12-19T21:25:34Z",
     "labels": {
-      "grafana.app/deprecatedInternalID": "4446833788026880"
+      "grafana.app/deprecatedInternalID": "4197142568890368"
     },
     "annotations": {
-      "grafana.app/createdBy": "user:dg1ovh40rrf28a",
-      "grafana.app/message": "fixed units and queries\n",
-      "grafana.app/saved-from-ui": "Grafana v13.2.4 (0e79aef9d9)",
-      "grafana.app/updatedBy": "user:dg1ovh40rrf28a",
-      "grafana.app/updatedTimestamp": "2026-10-19T10:54:54Z"
+      "grafana.app/createdBy": "user:ag7pwqc00mqkga",
+      "grafana.app/saved-from-ui": "Grafana v13.4.0 (e360c799ed)",
+      "grafana.app/updatedBy": "user:ag7pwqc00mqkga",
+      "grafana.app/updatedTimestamp": "2026-12-20T00:10:01Z"
     }
   },
   "spec": {
@@ -63,13 +62,13 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "fg1ovs9b112ioe"
+                        "name": "prometheus"
                       },
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum by (endpoint) (rate(http_requests_total[1m]))",
+                        "expr": "sum by (job) (rate(http_requests_total[1m]))",
                         "instant": false,
-                        "legendFormat": "__auto",
+                        "legendFormat": "{{job}}",
                         "range": true
                       }
                     },
@@ -85,7 +84,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "13.2.4",
+            "version": "13.4.0",
             "spec": {
               "options": {
                 "legend": {
@@ -102,6 +101,7 @@
               },
               "fieldConfig": {
                 "defaults": {
+                  "unit": "reqps",
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -178,12 +178,13 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "fg1ovs9b112ioe"
+                        "name": "prometheus"
                       },
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum(rate(http_requests_total{status=~\"[45]..\"}[5m])) / sum(rate(http_requests_total[5m]))",
-                        "legendFormat": "__auto",
+                        "expr": "sum by (job) (rate(http_requests_total{status=~\"[45]..\"}[1m])) / sum by (job) (rate(http_requests_total[1m]))",
+                        "instant": false,
+                        "legendFormat": "{{job}}",
                         "range": true
                       }
                     },
@@ -199,7 +200,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "13.2.4",
+            "version": "13.4.0",
             "spec": {
               "options": {
                 "legend": {
@@ -293,12 +294,13 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "fg1ovs9b112ioe"
+                        "name": "prometheus"
                       },
                       "spec": {
                         "editorMode": "code",
-                        "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))",
-                        "legendFormat": "__auto",
+                        "expr": "histogram_quantile(0.95, sum by (job, le) (rate(http_request_duration_seconds_bucket[1m])))",
+                        "instant": false,
+                        "legendFormat": "{{job}}",
                         "range": true
                       }
                     },
@@ -314,7 +316,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "13.2.4",
+            "version": "13.4.0",
             "spec": {
               "options": {
                 "legend": {
@@ -388,6 +390,108 @@
             }
           }
         }
+      },
+      "panel-4": {
+        "kind": "Panel",
+        "spec": {
+          "id": 4,
+          "title": "Service Status",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "prometheus",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "spec": {
+                        "editorMode": "code",
+                        "expr": "kube_deployment_status_replicas_available{deployment=~\"flask-api|flask-inventory\"}",
+                        "instant": false,
+                        "legendFormat": "{{deployment}}",
+                        "range": true
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.4.0",
+            "spec": {
+              "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "mappings": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "0": {
+                          "text": "DOWN",
+                          "color": "dark-red",
+                          "index": 1
+                        },
+                        "1": {
+                          "text": "UP",
+                          "color": "dark-green",
+                          "index": 0
+                        }
+                      }
+                    }
+                  ],
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "red"
+                      },
+                      {
+                        "value": 1,
+                        "color": "green"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
       }
     },
     "layout": {
@@ -430,6 +534,19 @@
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-3"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 12,
+              "y": 8,
+              "width": 12,
+              "height": 8,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-4"
               }
             }
           }

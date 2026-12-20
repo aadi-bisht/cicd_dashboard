@@ -78,9 +78,9 @@ More folders (`terraform/`, `k8s/`, `Jenkinsfile`) will be added as each stage i
 - [x] Flask `api` service with `/health` and `/metrics`
 - [x] Dockerfile and local container run
 - [x] Second Flask service
-- [ ] Jenkins pipeline: test, build, push image
+- [x] Jenkins pipeline: test, build, push image
 - [ ] Terraform: AWS networking and Kubernetes cluster
-- [ ] Kubernetes manifests and automated deploy from the pipeline
+- [x] Kubernetes manifests and automated deploy from the pipeline
 - [x] Prometheus scraping the services
 - [x] Grafana dashboards for app and pipeline health
 - [ ] Architecture diagram and dashboard screenshots
@@ -96,6 +96,12 @@ flask-inventory goes down twice, once at the left edge (off the screen) and once
 During the second outage, flask-api error rate jumps from about 6% to about 50%, because every call to inventory returns a 503.
 p95 latency for flask-api rises to a few seconds, which is the 2-second timeout showing up.
 Both services return to normal after inventory recovers.
+
+
+![Grafana_dashboard3](monitoring/Grafana_dashboard_Kube1.png)
+
+
+![Grafana_dashboard4](monitoring/Grafana_dashboard_Kube2.png)
 
 ## Author
 
